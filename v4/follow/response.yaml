@@ -101,6 +101,39 @@ follow-ids-response-200:
           - userId: air
             status: accepted
 
+follower-ids-response-200:
+  description: The listed users who follow the signed-in user, as ids and statuses, the most recently changed first
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - follows
+        properties:
+          follows:
+            type: array
+            maxItems: 100
+            items:
+              type: object
+              required:
+                - userId
+                - status
+              properties:
+                userId:
+                  type: string
+                  description: The follower's public id
+                status:
+                  type: string
+                  enum:
+                    - accepted
+                    - pending
+      example:
+        follows:
+          - userId: alex
+            status: accepted
+          - userId: bea
+            status: pending
+
 follow-custom-notification-response:
   description: Follow Response Object
   type: object

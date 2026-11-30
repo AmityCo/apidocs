@@ -102583,6 +102583,229 @@
         }
       }
     },
+    "/api/v4/me/follower-ids": {
+      "get": {
+        "summary": "Check which given users follow me",
+        "tags": [
+          "Follow"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "description": "Check which of up to 100 named users follow the signed-in user, as user ids and follow statuses only, in one response with no paging.\n\n- Answers one entry for each listed user who follows the signed-in user (`accepted`) or has asked to (`pending`), the most recently changed first.\n- A listed user missing from the answer does not follow the signed-in user. Unknown or deleted ids and the signed-in user's own id are simply missing, never an error; when none of the ids follows, the answer is `{ \"follows\": [] }`.\n- Takes no status, limit or token. When follow requests are turned off for the network, only `accepted` entries appear.\n- No user objects, files or paging. Use it with `GET /api/v4/me/following-ids` to tell, for the users on a screen, Follow, Follow back and Following apart.\n",
+        "parameters": [
+          {
+            "name": "userIds[]",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "explode": true,
+            "description": "The public ids of the users to check, 1 to 100, one `userIds[]` parameter per id\n(`userIds[]=alex&userIds[]=bea`). A single plain `userIds=alex` is refused.\n",
+            "schema": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "example": [
+              "alex",
+              "bea"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The listed users who follow the signed-in user, as ids and statuses, the most recently changed first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "follows"
+                  ],
+                  "properties": {
+                    "follows": {
+                      "type": "array",
+                      "maxItems": 100,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "userId",
+                          "status"
+                        ],
+                        "properties": {
+                          "userId": {
+                            "type": "string",
+                            "description": "The follower's public id"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "accepted",
+                              "pending"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "follows": [
+                    {
+                      "userId": "alex",
+                      "status": "accepted"
+                    },
+                    {
+                      "userId": "bea",
+                      "status": "pending"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "number"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "detail": {
+                          "oneOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "type": "object"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "error",
+                  "code": 400100,
+                  "message": "Unauthorized"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Parameters validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "number"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "detail": {
+                          "oneOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "type": "object"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "error",
+                  "code": 500000,
+                  "message": "Parameters validation error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "number"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "detail": {
+                          "oneOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "type": "object"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "error",
+                  "code": 500000,
+                  "message": "Unexpected error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v4/users/{userId}/followers": {
       "get": {
         "summary": "Get other follower list.",

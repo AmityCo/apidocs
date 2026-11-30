@@ -44,6 +44,32 @@ following-ids:
       500:
         $ref: "../../global/error.yaml#/UnexpectedError"
 
+follower-ids:
+  get:
+    summary: "Check which given users follow me"
+    tags:
+      - "Follow"
+    security:
+      - BearerAuth: []
+    description: |
+      Check which of up to 100 named users follow the signed-in user, as user ids and follow statuses only, in one response with no paging.
+
+      - Answers one entry for each listed user who follows the signed-in user (`accepted`) or has asked to (`pending`), the most recently changed first.
+      - A listed user missing from the answer does not follow the signed-in user. Unknown or deleted ids and the signed-in user's own id are simply missing, never an error; when none of the ids follows, the answer is `{ "follows": [] }`.
+      - Takes no status, limit or token. When follow requests are turned off for the network, only `accepted` entries appear.
+      - No user objects, files or paging. Use it with `GET /api/v4/me/following-ids` to tell, for the users on a screen, Follow, Follow back and Following apart.
+    parameters:
+      - $ref: "./parameter.yaml#/follower-ids-userIds"
+    responses:
+      200:
+        $ref: "./response.yaml#/follower-ids-response-200"
+      401:
+        $ref: "../../global/error.yaml#/UnAuthorizedError"
+      422:
+        $ref: "../../global/error.yaml#/ParameterValidationError"
+      500:
+        $ref: "../../global/error.yaml#/UnexpectedError"
+
 following_userId:
   post:
     summary: "Follow user."
