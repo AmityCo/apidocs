@@ -32,3 +32,22 @@ _userId:
   required: true
   schema:
     type: "string"
+
+follower-ids-userIds:
+  name: "userIds[]"
+  in: "query"
+  required: true
+  style: "form"
+  explode: true
+  description: |
+    The public ids of the users to check, 1 to 100, one `userIds[]` parameter per id
+    (`userIds[]=alex&userIds[]=bea`). A single plain `userIds=alex` is refused.
+  schema:
+    type: "array"
+    minItems: 1
+    maxItems: 100
+    items:
+      type: "string"
+      minLength: 1
+      maxLength: 128
+  example: ["alex", "bea"]
