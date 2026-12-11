@@ -31,3 +31,14 @@ poll.didVote:
     responses:
       200:
         $ref: "../../v3/poll/response.yaml#/poll-webhook-response"
+poll.didClose:
+  get:
+    tags:
+      - "Webhook event"
+    summary: "Poll Didclose webhook event"
+    security:
+      - BearerAuth: []
+    description: "This is called when a poll closes: when an admin or the poll creator closes it, or when its closing time passes. A poll attached to a post is sent only while that post is published, and a poll still waiting for review is sent once the post is approved. `closeReason` says which way it closed.\n"
+    responses:
+      200:
+        $ref: "../../v3/poll/response.yaml#/poll-close-webhook-response"

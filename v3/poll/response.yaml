@@ -65,3 +65,30 @@ poll-webhook-response:
                 type: array
                 items:
                   $ref: "../../schema/user.yaml#/UserV3"
+poll-close-webhook-response:
+  description: Poll Information
+  content:
+    application/json:
+      schema:
+        type: "object"
+        properties:
+          event:
+            type: "string"
+          data:
+            type: object
+            properties:
+              polls:
+                type: array
+                items:
+                  allOf:
+                    - $ref: "../../schema/poll.yaml#/Poll"
+                    - type: object
+                      properties:
+                        closeReason:
+                          type: string
+                          enum: [manual, expired]
+                          description: "How the poll closed: `manual` when it was closed through the API, `expired` when its closing time passed."
+              users:
+                type: array
+                items:
+                  $ref: "../../schema/user.yaml#/UserV3"
