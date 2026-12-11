@@ -2,11 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.124.2] - 2026-12-11
+
+### 📚 Documentation
+
+- *(webhook)* Document poll.didClose webhook event (#531)
+
 ## [4.124.1] - 2026-12-04
 
 ### 🚀 Features
 
 - *(follow)* Document new endpoint GET /api/v4/me/follower-ids (#528)
+
+### ⚙️ Miscellaneous Tasks
+
+- Update changelog and bump version to 4.124.1 (#529)
 
 ## [4.124.0] - 2026-11-20
 
