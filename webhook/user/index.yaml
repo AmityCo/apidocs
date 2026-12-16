@@ -94,3 +94,14 @@ user.profileReset:
       200:
         description: "User profile reset event information. users is a list of userInfo. files is a list of file information"
         $ref: "../../v1/user/response.yaml#/user-webhook-response"
+user.didCompleteModeration:
+  get:
+    tags:
+      - "Webhook event"
+    summary: "User Didcompletemoderation webhook event"
+    security:
+      - BearerAuth: []
+    description: "This is called when the rule builder finishes evaluating a user: after the user's profile is updated, and after a flag on the user, or on the user's content, makes a rule act on the user. It is sent once for each evaluation, after the AI moderation results that the rules read have arrived and after the rules' actions are taken. `data.moderation` gives the outcome, every rule that matched, and the profile fields that were read. Sent only for networks that moderate with the rule builder.\n"
+    responses:
+      200:
+        $ref: "../../v1/user/response.yaml#/user-moderation-completed-webhook-response"

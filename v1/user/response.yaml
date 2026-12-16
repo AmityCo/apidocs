@@ -98,3 +98,22 @@ bulk-delete-jobs-get-response-200:
             description: Job creation timestamp
             example: "2025-10-08T10:30:00Z"
 
+
+user-moderation-completed-webhook-response:
+  description: "The user as the other user webhook events send it, with the result of the rule builder's evaluation in `data.moderation`."
+  content:
+    application/json:
+      schema:
+        allOf:
+          - $ref: "#/user-webhook-response/content/application~1json/schema"
+          - type: object
+            properties:
+              event:
+                type: string
+                enum:
+                  - "user.didCompleteModeration"
+              data:
+                type: object
+                properties:
+                  moderation:
+                    $ref: "../../schema/moderation-completion.yaml#/ModerationCompletion"

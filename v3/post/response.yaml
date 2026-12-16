@@ -313,3 +313,22 @@ post-custom-notification-response:
       type: array
       items:
         $ref: "../../schema/community.yaml#/Community"
+
+post-moderation-completed-webhook-response:
+  description: "The post as the other post webhook events send it, with the result of the rule builder's evaluation in `data.moderation`."
+  content:
+    application/json:
+      schema:
+        allOf:
+          - $ref: "#/post-webhook-response/content/application~1json/schema"
+          - type: object
+            properties:
+              event:
+                type: string
+                enum:
+                  - "v3.post.didCompleteModeration"
+              data:
+                type: object
+                properties:
+                  moderation:
+                    $ref: "../../schema/moderation-completion.yaml#/ModerationCompletion"

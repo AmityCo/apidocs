@@ -124,3 +124,47 @@ message.didUpdate:
                       type: "array"
                       items:
                         $ref: "../../schema/user.yaml#/User"
+message.didCompleteModeration:
+  get:
+    security: []
+    tags:
+      - "Webhook event"
+    summary: "Message Didcompletemoderation webhook event"
+    description: "This is called when the rule builder finishes evaluating a message: after the message is created, after it is edited, and after a flag on the message makes a rule act. It is sent once for each evaluation, after the AI moderation results that the rules read have arrived and after the rules' actions are taken. `data.moderation` gives the outcome and every rule that matched. Sent only for networks that moderate with the rule builder."
+    responses:
+      200:
+        description: "messages is the evaluated message. users is the list of users related to the message. moderation is the result of the evaluation."
+        content:
+          application/json:
+            schema:
+              type: "object"
+              properties:
+                event:
+                  type: "string"
+                  enum:
+                    - "v5.message.didCompleteModeration"
+                data:
+                  type: "object"
+                  properties:
+                    files:
+                      type: "array"
+                      items:
+                        $ref: "../../schema/file.yaml#/File"
+                    messageFeeds:
+                      type: "array"
+                      items:
+                        $ref: "../../schema/message-feed.yaml#/MessageFeed"
+                    messages:
+                      type: "array"
+                      items:
+                        $ref: "../../schema/message.yaml#/Message"
+                    reactions:
+                      type: "array"
+                      items:
+                        $ref: "../../schema/reaction.yaml#/Reaction"
+                    users:
+                      type: "array"
+                      items:
+                        $ref: "../../schema/user.yaml#/User"
+                    moderation:
+                      $ref: "../../schema/moderation-completion.yaml#/ModerationCompletion"
