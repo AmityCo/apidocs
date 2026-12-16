@@ -1,0 +1,167 @@
+ModerationCompletion:
+  type: "object"
+  description: "The result of the rule builder's evaluation. Sent in `data.moderation` of the `didCompleteModeration` webhook events."
+  properties:
+    evaluationId:
+      type: "string"
+      description: "The ID of this evaluation, in the form `<kind>:<id>:<version>`. An item is evaluated again when it is edited, so one item can have more than one evaluation. Use this value to ignore a webhook you have already received."
+      example: "post:6b2265a0ffedfe7cf61a0506:create"
+    outcome:
+      type: "string"
+      description: |
+        The result of the evaluation.
+
+        For a post, comment or message:
+        - `deleted`: a rule deleted the item.
+        - `hidden`: a rule hid the item.
+        - `flagged`: a rule flagged the item in this evaluation.
+        - `passed`: no rule deleted, hid or flagged the item.
+        - `notEvaluated`: no active rule could read the item.
+
+        For a user:
+        - `banned`: a rule banned the user globally.
+        - `muted`: a rule muted the user globally.
+        - `flagged`: a rule flagged the user.
+        - `passed`: no rule banned, muted or flagged the user.
+        - `notEvaluated`: no active rule could read the user.
+
+        If more than one action applies, the outcome is the first one in the list.
+      enum:
+        - "passed"
+        - "flagged"
+        - "hidden"
+        - "deleted"
+        - "banned"
+        - "muted"
+        - "notEvaluated"
+    evaluatedAt:
+      type: "string"
+      format: "date-time"
+      description: "The time the evaluation started. Not present when `outcome` is `notEvaluated`."
+    completedAt:
+      type: "string"
+      format: "date-time"
+      description: "The time the evaluation finished. Not present when `outcome` is `notEvaluated`."
+    rules:
+      type: "array"
+      description: "Every rule that matched in this evaluation, oldest first. Test-mode rules are included. Empty when no rule matched."
+      items:
+        $ref: "#/ModerationCompletionRule"
+    fields:
+      type: "array"
+      description: "User events only. The profile fields that the evaluation read."
+      items:
+        type: "string"
+      example: ["displayName", "description"]
+    items:
+      type: "array"
+      description: "The AI moderation scores for the item and for each of its files. Present only when AI scores in webhooks is turned on for the network."
+      items:
+        $ref: "#/ModerationCompletionItem"
+  required:
+    - "evaluationId"
+    - "outcome"
+    - "rules"
+
+ModerationCompletionRule:
+  type: "object"
+  properties:
+    ruleId:
+      type: "string"
+      description: "The ID of the rule."
+    name:
+      type: "string"
+      description: "The name of the rule. If the rule was deleted, this is the rule ID."
+    action:
+      type: "string"
+      description: "The action that the rule is set to take."
+      enum:
+        - "block"
+        - "flag"
+        - "flagAndHide"
+        - "delete"
+        - "flagUser"
+        - "globalMute"
+        - "globalBan"
+    mode:
+      type: "string"
+      description: "`active` rules take their action. `test` rules only record that they matched."
+      enum:
+        - "active"
+        - "test"
+    outcome:
+      type: "string"
+      description: |
+        What happened to the rule's action.
+        - `applied`: the action was taken.
+        - `test`: the rule is in test mode, so no action was taken.
+        - `superseded`: the action was not taken, because a stricter action was taken or the item already had this action.
+        - `notApplicable`: the action does not apply to this kind of item.
+        - `moderatorOverride`: the action was not taken, because a moderator had undone the same action on this item.
+        - `failed`: the action could not be taken.
+      enum:
+        - "applied"
+        - "test"
+        - "superseded"
+        - "notApplicable"
+        - "moderatorOverride"
+        - "failed"
+    reason:
+      type: "string"
+      description: "The flag reason set on the rule. Not present when the rule has none."
+  required:
+    - "ruleId"
+    - "name"
+    - "action"
+    - "mode"
+    - "outcome"
+
+ModerationCompletionItem:
+  type: "object"
+  description: "The AI scores of one part of the item: its text, or one of its images or videos. Each item has one of `postId`, `commentId`, `messageId` or `field`."
+  properties:
+    postId:
+      type: "string"
+      description: "The post that was scored. For a post with images or videos, each child post has its own items."
+    commentId:
+      type: "string"
+      description: "The comment that was scored."
+    messageId:
+      type: "string"
+      description: "The message that was scored."
+    field:
+      type: "string"
+      description: "User events only. The profile field that was scored."
+    fileId:
+      type: "string"
+      description: "The file that was scored. Not present for scores of the text."
+    type:
+      type: "string"
+      description: "The type of content that was scored."
+      enum:
+        - "text"
+        - "image"
+        - "video"
+    categories:
+      type: "array"
+      items:
+        type: "object"
+        properties:
+          name:
+            type: "string"
+            description: "The AI category."
+            example: "Harassment"
+          score:
+            type: "number"
+            description: "The score the AI gave this category."
+            example: 3
+          severity:
+            type: "string"
+            description: "The severity of the score. Not present when the AI gives none."
+            example: "moderate"
+        required:
+          - "name"
+          - "score"
+  required:
+    - "type"
+    - "categories"

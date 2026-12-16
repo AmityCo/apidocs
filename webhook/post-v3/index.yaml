@@ -108,3 +108,14 @@ post.didModerate:
     responses:
       200:
         $ref: "../../v3/post/response.yaml#/post-webhook-response"
+post.didCompleteModeration:
+  get:
+    tags:
+      - "Webhook event"
+    summary: "Post Didcompletemoderation webhook event"
+    security:
+      - BearerAuth: []
+    description: "This is called when the rule builder finishes evaluating a post: after the post is created, after it is edited, and after a flag on the post makes a rule act. It is sent once for each evaluation, after the AI moderation results that the rules read have arrived and after the rules' actions are taken. `data.moderation` gives the outcome and every rule that matched. Sent only for networks that moderate with the rule builder.\n"
+    responses:
+      200:
+        $ref: "../../v3/post/response.yaml#/post-moderation-completed-webhook-response"
