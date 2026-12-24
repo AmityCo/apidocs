@@ -130137,6 +130137,124 @@
                           "updatedAt"
                         ]
                       }
+                    },
+                    "channelUsers": {
+                      "description": "The sender's member record in the channel. Returned for `live` channels only. Absent when the\nsender is not a member of the channel, for example an admin.\n",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "string"
+                          },
+                          "userInternalId": {
+                            "type": "string"
+                          },
+                          "userPublicId": {
+                            "type": "string"
+                          },
+                          "channelId": {
+                            "type": "string"
+                          },
+                          "channelInternalId": {
+                            "type": "string"
+                          },
+                          "channelPublicId": {
+                            "type": "string"
+                          },
+                          "membership": {
+                            "type": "string",
+                            "enum": [
+                              "none",
+                              "member",
+                              "banned"
+                            ]
+                          },
+                          "isBanned": {
+                            "type": "boolean"
+                          },
+                          "lastActivity": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "roles": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "permissions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "MUTE_CHANNEL",
+                                "CLOSE_CHANNEL",
+                                "EDIT_CHANNEL",
+                                "EDIT_CHANNEL_RATELIMIT",
+                                "EDIT_MESSAGE",
+                                "DELETE_MESSAGE",
+                                "BAN_USER_FROM_CHANNEL",
+                                "MUTE_USER_INSIDE_CHANNEL",
+                                "ADD_CHANNEL_USER",
+                                "REMOVE_CHANNEL_USER",
+                                "EDIT_CHANNEL_USER",
+                                "ASSIGN_CHANNEL_USER_ROLE",
+                                "BAN_USER",
+                                "EDIT_USER",
+                                "ASSIGN_USER_ROLE",
+                                "EDIT_USER_FEED_POST",
+                                "DELETE_USER_FEED_POST",
+                                "EDIT_USER_FEED_COMMENT",
+                                "DELETE_USER_FEED_COMMENT",
+                                "ADD_COMMUNITY_USER",
+                                "REMOVE_COMMUNITY_USER",
+                                "EDIT_COMMUNITY_USER",
+                                "BAN_COMMUNITY_USER",
+                                "MUTE_COMMUNITY_USER",
+                                "EDIT_COMMUNITY",
+                                "DELETE_COMMUNITY",
+                                "EDIT_COMMUNITY_POST",
+                                "DELETE_COMMUNITY_POST",
+                                "PIN_COMMUNITY_POST",
+                                "EDIT_COMMUNITY_COMMENT",
+                                "DELETE_COMMUNITY_COMMENT",
+                                "ASSIGN_COMMUNITY_USER_ROLE",
+                                "CREATE_COMMUNITY_CATEGORY",
+                                "EDIT_COMMUNITY_CATEGORY",
+                                "DELETE_COMMUNITY_CATEGORY",
+                                "CREATE_ROLE",
+                                "EDIT_ROLE",
+                                "DELETE_ROLE",
+                                "MANAGE_COMMUNITY_STORY"
+                              ]
+                            }
+                          },
+                          "readToSegment": {
+                            "type": "integer"
+                          },
+                          "lastMentionedSegment": {
+                            "type": "integer"
+                          },
+                          "isMuted": {
+                            "type": "boolean"
+                          },
+                          "muteTimeout": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "description": "The date/time when a channel user is created.",
+                            "format": "date-time"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "description": "The date/time when a channel user is updated.",
+                            "format": "date-time"
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -341879,6 +341997,124 @@
                                 }
                               }
                             },
+                            "channelUsers": {
+                              "type": "array",
+                              "description": "The full member records of the users in `users`, after the change.",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "userId": {
+                                    "type": "string"
+                                  },
+                                  "userInternalId": {
+                                    "type": "string"
+                                  },
+                                  "userPublicId": {
+                                    "type": "string"
+                                  },
+                                  "channelId": {
+                                    "type": "string"
+                                  },
+                                  "channelInternalId": {
+                                    "type": "string"
+                                  },
+                                  "channelPublicId": {
+                                    "type": "string"
+                                  },
+                                  "membership": {
+                                    "type": "string",
+                                    "enum": [
+                                      "none",
+                                      "member",
+                                      "banned"
+                                    ]
+                                  },
+                                  "isBanned": {
+                                    "type": "boolean"
+                                  },
+                                  "lastActivity": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "roles": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "permissions": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "enum": [
+                                        "MUTE_CHANNEL",
+                                        "CLOSE_CHANNEL",
+                                        "EDIT_CHANNEL",
+                                        "EDIT_CHANNEL_RATELIMIT",
+                                        "EDIT_MESSAGE",
+                                        "DELETE_MESSAGE",
+                                        "BAN_USER_FROM_CHANNEL",
+                                        "MUTE_USER_INSIDE_CHANNEL",
+                                        "ADD_CHANNEL_USER",
+                                        "REMOVE_CHANNEL_USER",
+                                        "EDIT_CHANNEL_USER",
+                                        "ASSIGN_CHANNEL_USER_ROLE",
+                                        "BAN_USER",
+                                        "EDIT_USER",
+                                        "ASSIGN_USER_ROLE",
+                                        "EDIT_USER_FEED_POST",
+                                        "DELETE_USER_FEED_POST",
+                                        "EDIT_USER_FEED_COMMENT",
+                                        "DELETE_USER_FEED_COMMENT",
+                                        "ADD_COMMUNITY_USER",
+                                        "REMOVE_COMMUNITY_USER",
+                                        "EDIT_COMMUNITY_USER",
+                                        "BAN_COMMUNITY_USER",
+                                        "MUTE_COMMUNITY_USER",
+                                        "EDIT_COMMUNITY",
+                                        "DELETE_COMMUNITY",
+                                        "EDIT_COMMUNITY_POST",
+                                        "DELETE_COMMUNITY_POST",
+                                        "PIN_COMMUNITY_POST",
+                                        "EDIT_COMMUNITY_COMMENT",
+                                        "DELETE_COMMUNITY_COMMENT",
+                                        "ASSIGN_COMMUNITY_USER_ROLE",
+                                        "CREATE_COMMUNITY_CATEGORY",
+                                        "EDIT_COMMUNITY_CATEGORY",
+                                        "DELETE_COMMUNITY_CATEGORY",
+                                        "CREATE_ROLE",
+                                        "EDIT_ROLE",
+                                        "DELETE_ROLE",
+                                        "MANAGE_COMMUNITY_STORY"
+                                      ]
+                                    }
+                                  },
+                                  "readToSegment": {
+                                    "type": "integer"
+                                  },
+                                  "lastMentionedSegment": {
+                                    "type": "integer"
+                                  },
+                                  "isMuted": {
+                                    "type": "boolean"
+                                  },
+                                  "muteTimeout": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "description": "The date/time when a channel user is created.",
+                                    "format": "date-time"
+                                  },
+                                  "updatedAt": {
+                                    "type": "string",
+                                    "description": "The date/time when a channel user is updated.",
+                                    "format": "date-time"
+                                  }
+                                }
+                              }
+                            },
                             "channels": {
                               "type": "array",
                               "items": {
@@ -342228,6 +342464,124 @@
                                     "items": {
                                       "type": "string"
                                     }
+                                  }
+                                }
+                              }
+                            },
+                            "channelUsers": {
+                              "type": "array",
+                              "description": "The full member records of the users in `users`, after the change.",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "userId": {
+                                    "type": "string"
+                                  },
+                                  "userInternalId": {
+                                    "type": "string"
+                                  },
+                                  "userPublicId": {
+                                    "type": "string"
+                                  },
+                                  "channelId": {
+                                    "type": "string"
+                                  },
+                                  "channelInternalId": {
+                                    "type": "string"
+                                  },
+                                  "channelPublicId": {
+                                    "type": "string"
+                                  },
+                                  "membership": {
+                                    "type": "string",
+                                    "enum": [
+                                      "none",
+                                      "member",
+                                      "banned"
+                                    ]
+                                  },
+                                  "isBanned": {
+                                    "type": "boolean"
+                                  },
+                                  "lastActivity": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "roles": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "permissions": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "enum": [
+                                        "MUTE_CHANNEL",
+                                        "CLOSE_CHANNEL",
+                                        "EDIT_CHANNEL",
+                                        "EDIT_CHANNEL_RATELIMIT",
+                                        "EDIT_MESSAGE",
+                                        "DELETE_MESSAGE",
+                                        "BAN_USER_FROM_CHANNEL",
+                                        "MUTE_USER_INSIDE_CHANNEL",
+                                        "ADD_CHANNEL_USER",
+                                        "REMOVE_CHANNEL_USER",
+                                        "EDIT_CHANNEL_USER",
+                                        "ASSIGN_CHANNEL_USER_ROLE",
+                                        "BAN_USER",
+                                        "EDIT_USER",
+                                        "ASSIGN_USER_ROLE",
+                                        "EDIT_USER_FEED_POST",
+                                        "DELETE_USER_FEED_POST",
+                                        "EDIT_USER_FEED_COMMENT",
+                                        "DELETE_USER_FEED_COMMENT",
+                                        "ADD_COMMUNITY_USER",
+                                        "REMOVE_COMMUNITY_USER",
+                                        "EDIT_COMMUNITY_USER",
+                                        "BAN_COMMUNITY_USER",
+                                        "MUTE_COMMUNITY_USER",
+                                        "EDIT_COMMUNITY",
+                                        "DELETE_COMMUNITY",
+                                        "EDIT_COMMUNITY_POST",
+                                        "DELETE_COMMUNITY_POST",
+                                        "PIN_COMMUNITY_POST",
+                                        "EDIT_COMMUNITY_COMMENT",
+                                        "DELETE_COMMUNITY_COMMENT",
+                                        "ASSIGN_COMMUNITY_USER_ROLE",
+                                        "CREATE_COMMUNITY_CATEGORY",
+                                        "EDIT_COMMUNITY_CATEGORY",
+                                        "DELETE_COMMUNITY_CATEGORY",
+                                        "CREATE_ROLE",
+                                        "EDIT_ROLE",
+                                        "DELETE_ROLE",
+                                        "MANAGE_COMMUNITY_STORY"
+                                      ]
+                                    }
+                                  },
+                                  "readToSegment": {
+                                    "type": "integer"
+                                  },
+                                  "lastMentionedSegment": {
+                                    "type": "integer"
+                                  },
+                                  "isMuted": {
+                                    "type": "boolean"
+                                  },
+                                  "muteTimeout": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "description": "The date/time when a channel user is created.",
+                                    "format": "date-time"
+                                  },
+                                  "updatedAt": {
+                                    "type": "string",
+                                    "description": "The date/time when a channel user is updated.",
+                                    "format": "date-time"
                                   }
                                 }
                               }
@@ -343824,6 +344178,124 @@
                             },
                             "actor": {
                               "type": "string"
+                            },
+                            "channelUsers": {
+                              "type": "array",
+                              "description": "The muted or unmuted members, as saved by the change. Absent when the mute was applied\nautomatically by moderation. No event is sent when a timed mute ends, so use each\nmember's `muteTimeout` to know when it is over.\n",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "userId": {
+                                    "type": "string"
+                                  },
+                                  "userInternalId": {
+                                    "type": "string"
+                                  },
+                                  "userPublicId": {
+                                    "type": "string"
+                                  },
+                                  "channelId": {
+                                    "type": "string"
+                                  },
+                                  "channelInternalId": {
+                                    "type": "string"
+                                  },
+                                  "channelPublicId": {
+                                    "type": "string"
+                                  },
+                                  "membership": {
+                                    "type": "string",
+                                    "enum": [
+                                      "none",
+                                      "member",
+                                      "banned"
+                                    ]
+                                  },
+                                  "isBanned": {
+                                    "type": "boolean"
+                                  },
+                                  "lastActivity": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "roles": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "permissions": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "enum": [
+                                        "MUTE_CHANNEL",
+                                        "CLOSE_CHANNEL",
+                                        "EDIT_CHANNEL",
+                                        "EDIT_CHANNEL_RATELIMIT",
+                                        "EDIT_MESSAGE",
+                                        "DELETE_MESSAGE",
+                                        "BAN_USER_FROM_CHANNEL",
+                                        "MUTE_USER_INSIDE_CHANNEL",
+                                        "ADD_CHANNEL_USER",
+                                        "REMOVE_CHANNEL_USER",
+                                        "EDIT_CHANNEL_USER",
+                                        "ASSIGN_CHANNEL_USER_ROLE",
+                                        "BAN_USER",
+                                        "EDIT_USER",
+                                        "ASSIGN_USER_ROLE",
+                                        "EDIT_USER_FEED_POST",
+                                        "DELETE_USER_FEED_POST",
+                                        "EDIT_USER_FEED_COMMENT",
+                                        "DELETE_USER_FEED_COMMENT",
+                                        "ADD_COMMUNITY_USER",
+                                        "REMOVE_COMMUNITY_USER",
+                                        "EDIT_COMMUNITY_USER",
+                                        "BAN_COMMUNITY_USER",
+                                        "MUTE_COMMUNITY_USER",
+                                        "EDIT_COMMUNITY",
+                                        "DELETE_COMMUNITY",
+                                        "EDIT_COMMUNITY_POST",
+                                        "DELETE_COMMUNITY_POST",
+                                        "PIN_COMMUNITY_POST",
+                                        "EDIT_COMMUNITY_COMMENT",
+                                        "DELETE_COMMUNITY_COMMENT",
+                                        "ASSIGN_COMMUNITY_USER_ROLE",
+                                        "CREATE_COMMUNITY_CATEGORY",
+                                        "EDIT_COMMUNITY_CATEGORY",
+                                        "DELETE_COMMUNITY_CATEGORY",
+                                        "CREATE_ROLE",
+                                        "EDIT_ROLE",
+                                        "DELETE_ROLE",
+                                        "MANAGE_COMMUNITY_STORY"
+                                      ]
+                                    }
+                                  },
+                                  "readToSegment": {
+                                    "type": "integer"
+                                  },
+                                  "lastMentionedSegment": {
+                                    "type": "integer"
+                                  },
+                                  "isMuted": {
+                                    "type": "boolean"
+                                  },
+                                  "muteTimeout": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "description": "The date/time when a channel user is created.",
+                                    "format": "date-time"
+                                  },
+                                  "updatedAt": {
+                                    "type": "string",
+                                    "description": "The date/time when a channel user is updated.",
+                                    "format": "date-time"
+                                  }
+                                }
+                              }
                             }
                           }
                         }
@@ -362135,6 +362607,124 @@
                                   "createdAt",
                                   "updatedAt"
                                 ]
+                              }
+                            },
+                            "channelUsers": {
+                              "description": "The sender's member record in the channel. Sent for `live` channels only. Absent when the sender\nis not a member of the channel, for example an admin.\n",
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "userId": {
+                                    "type": "string"
+                                  },
+                                  "userInternalId": {
+                                    "type": "string"
+                                  },
+                                  "userPublicId": {
+                                    "type": "string"
+                                  },
+                                  "channelId": {
+                                    "type": "string"
+                                  },
+                                  "channelInternalId": {
+                                    "type": "string"
+                                  },
+                                  "channelPublicId": {
+                                    "type": "string"
+                                  },
+                                  "membership": {
+                                    "type": "string",
+                                    "enum": [
+                                      "none",
+                                      "member",
+                                      "banned"
+                                    ]
+                                  },
+                                  "isBanned": {
+                                    "type": "boolean"
+                                  },
+                                  "lastActivity": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "roles": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "permissions": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "enum": [
+                                        "MUTE_CHANNEL",
+                                        "CLOSE_CHANNEL",
+                                        "EDIT_CHANNEL",
+                                        "EDIT_CHANNEL_RATELIMIT",
+                                        "EDIT_MESSAGE",
+                                        "DELETE_MESSAGE",
+                                        "BAN_USER_FROM_CHANNEL",
+                                        "MUTE_USER_INSIDE_CHANNEL",
+                                        "ADD_CHANNEL_USER",
+                                        "REMOVE_CHANNEL_USER",
+                                        "EDIT_CHANNEL_USER",
+                                        "ASSIGN_CHANNEL_USER_ROLE",
+                                        "BAN_USER",
+                                        "EDIT_USER",
+                                        "ASSIGN_USER_ROLE",
+                                        "EDIT_USER_FEED_POST",
+                                        "DELETE_USER_FEED_POST",
+                                        "EDIT_USER_FEED_COMMENT",
+                                        "DELETE_USER_FEED_COMMENT",
+                                        "ADD_COMMUNITY_USER",
+                                        "REMOVE_COMMUNITY_USER",
+                                        "EDIT_COMMUNITY_USER",
+                                        "BAN_COMMUNITY_USER",
+                                        "MUTE_COMMUNITY_USER",
+                                        "EDIT_COMMUNITY",
+                                        "DELETE_COMMUNITY",
+                                        "EDIT_COMMUNITY_POST",
+                                        "DELETE_COMMUNITY_POST",
+                                        "PIN_COMMUNITY_POST",
+                                        "EDIT_COMMUNITY_COMMENT",
+                                        "DELETE_COMMUNITY_COMMENT",
+                                        "ASSIGN_COMMUNITY_USER_ROLE",
+                                        "CREATE_COMMUNITY_CATEGORY",
+                                        "EDIT_COMMUNITY_CATEGORY",
+                                        "DELETE_COMMUNITY_CATEGORY",
+                                        "CREATE_ROLE",
+                                        "EDIT_ROLE",
+                                        "DELETE_ROLE",
+                                        "MANAGE_COMMUNITY_STORY"
+                                      ]
+                                    }
+                                  },
+                                  "readToSegment": {
+                                    "type": "integer"
+                                  },
+                                  "lastMentionedSegment": {
+                                    "type": "integer"
+                                  },
+                                  "isMuted": {
+                                    "type": "boolean"
+                                  },
+                                  "muteTimeout": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "description": "The date/time when a channel user is created.",
+                                    "format": "date-time"
+                                  },
+                                  "updatedAt": {
+                                    "type": "string",
+                                    "description": "The date/time when a channel user is updated.",
+                                    "format": "date-time"
+                                  }
+                                }
                               }
                             }
                           }
@@ -406637,6 +407227,124 @@
                         "createdAt",
                         "updatedAt"
                       ]
+                    }
+                  },
+                  "channelUsers": {
+                    "description": "The sender's member record in the channel. Sent for `live` channels only. Absent when the sender\nis not a member of the channel, for example an admin.\n",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string"
+                        },
+                        "userInternalId": {
+                          "type": "string"
+                        },
+                        "userPublicId": {
+                          "type": "string"
+                        },
+                        "channelId": {
+                          "type": "string"
+                        },
+                        "channelInternalId": {
+                          "type": "string"
+                        },
+                        "channelPublicId": {
+                          "type": "string"
+                        },
+                        "membership": {
+                          "type": "string",
+                          "enum": [
+                            "none",
+                            "member",
+                            "banned"
+                          ]
+                        },
+                        "isBanned": {
+                          "type": "boolean"
+                        },
+                        "lastActivity": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "roles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "MUTE_CHANNEL",
+                              "CLOSE_CHANNEL",
+                              "EDIT_CHANNEL",
+                              "EDIT_CHANNEL_RATELIMIT",
+                              "EDIT_MESSAGE",
+                              "DELETE_MESSAGE",
+                              "BAN_USER_FROM_CHANNEL",
+                              "MUTE_USER_INSIDE_CHANNEL",
+                              "ADD_CHANNEL_USER",
+                              "REMOVE_CHANNEL_USER",
+                              "EDIT_CHANNEL_USER",
+                              "ASSIGN_CHANNEL_USER_ROLE",
+                              "BAN_USER",
+                              "EDIT_USER",
+                              "ASSIGN_USER_ROLE",
+                              "EDIT_USER_FEED_POST",
+                              "DELETE_USER_FEED_POST",
+                              "EDIT_USER_FEED_COMMENT",
+                              "DELETE_USER_FEED_COMMENT",
+                              "ADD_COMMUNITY_USER",
+                              "REMOVE_COMMUNITY_USER",
+                              "EDIT_COMMUNITY_USER",
+                              "BAN_COMMUNITY_USER",
+                              "MUTE_COMMUNITY_USER",
+                              "EDIT_COMMUNITY",
+                              "DELETE_COMMUNITY",
+                              "EDIT_COMMUNITY_POST",
+                              "DELETE_COMMUNITY_POST",
+                              "PIN_COMMUNITY_POST",
+                              "EDIT_COMMUNITY_COMMENT",
+                              "DELETE_COMMUNITY_COMMENT",
+                              "ASSIGN_COMMUNITY_USER_ROLE",
+                              "CREATE_COMMUNITY_CATEGORY",
+                              "EDIT_COMMUNITY_CATEGORY",
+                              "DELETE_COMMUNITY_CATEGORY",
+                              "CREATE_ROLE",
+                              "EDIT_ROLE",
+                              "DELETE_ROLE",
+                              "MANAGE_COMMUNITY_STORY"
+                            ]
+                          }
+                        },
+                        "readToSegment": {
+                          "type": "integer"
+                        },
+                        "lastMentionedSegment": {
+                          "type": "integer"
+                        },
+                        "isMuted": {
+                          "type": "boolean"
+                        },
+                        "muteTimeout": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "description": "The date/time when a channel user is created.",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "description": "The date/time when a channel user is updated.",
+                          "format": "date-time"
+                        }
+                      }
                     }
                   }
                 }

@@ -31,6 +31,13 @@ create-message-response-200:
             type: array
             items:
               $ref: "../../schema/user.yaml#/User"
+          channelUsers:
+            description: |
+              The sender's member record in the channel. Returned for `live` channels only. Absent when the
+              sender is not a member of the channel, for example an admin.
+            type: array
+            items:
+              $ref: "../../schema/channel.yaml#/ChannelUserV3"
 
 message-common-response-200:
   description: Message payload

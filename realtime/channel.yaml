@@ -138,6 +138,14 @@ channel.setMutedUsers:
                           type: string
                         actor:
                           type: string
+                        channelUsers:
+                          type: array
+                          description: |
+                            The muted or unmuted members, as saved by the change. Absent when the mute was applied
+                            automatically by moderation. No event is sent when a timed mute ends, so use each
+                            member's `muteTimeout` to know when it is over.
+                          items:
+                            $ref: "../schema/channel.yaml#/ChannelUserV3"
                 - $ref: '../schema/realtime.yaml#/Wrapper'
 channel.messagePinned:
   get:
