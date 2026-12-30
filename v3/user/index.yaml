@@ -7,7 +7,8 @@ root:
       - BearerAuth: []
     description: |
       Retrieves a paginated list of users with advanced filtering capabilities. <br>
-      Supports searching by userId, displayName, or profileHandle with different matching strategies.
+      Supports searching by userId, displayName, or profileHandle with different matching strategies. <br>
+      A keyword search reaches the first 10,000 matching users (1,000 in the SG region). A page past that returns a 400 error: use a longer keyword or filters to narrow the search. Listing users without a keyword does not have this limit.
     parameters:
       - $ref: "./parameter.yaml#/keyword"
       - $ref: "./parameter.yaml#/exactMatchKeyword"
@@ -24,6 +25,8 @@ root:
         $ref: "../../global/error.yaml#/BadRequestError"
       403:
         $ref: "../../global/error.yaml#/ForbiddenError"
+      429:
+        $ref: "../../global/error.yaml#/RateLimitError"
       500:
         $ref: "../../global/error.yaml#/UnexpectedError"
   put:

@@ -145277,7 +145277,7 @@
                           },
                           "templatedText": {
                             "type": "string",
-                            "description": "Notification text with template variables for client-side processing, where template variables will be {{ userId: ... }}, {{ communityId: ...}} and {{ text: ... }}",
+                            "description": "Notification text with template variables for client-side processing,  where template variables will be {{ userId: ... }}, {{ communityId: ...}} and {{ text: ... }}",
                             "example": "{{ userId: AlicePublicId }} and {{ text: 4 others }} reacted to a comment on their feed"
                           }
                         }
@@ -243701,7 +243701,7 @@
             "BearerAuth": []
           }
         ],
-        "description": "Retrieves a paginated list of users with advanced filtering capabilities. <br>\nSupports searching by userId, displayName, or profileHandle with different matching strategies.\n",
+        "description": "Retrieves a paginated list of users with advanced filtering capabilities. <br>\nSupports searching by userId, displayName, or profileHandle with different matching strategies. <br>\nA keyword search reaches the first 10,000 matching users (1,000 in the SG region). A page past that returns a 400 error: use a longer keyword or filters to narrow the search. Listing users without a keyword does not have this limit.\n",
         "parameters": [
           {
             "name": "keyword",
@@ -244203,6 +244203,50 @@
                   "status": "error",
                   "code": 400300,
                   "message": "Forbidden error."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error due to a client create the same request with the same parameters exceed the number of time that server limit to.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "number"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "detail": {
+                          "oneOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "type": "object"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "error",
+                  "code": 400311,
+                  "message": "RateLimit Exceed."
                 }
               }
             }
